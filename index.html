@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git History MCP Server — ask Claude/Cursor about your repo history</title>
+<meta name="description" content="Zero-dependency MCP server + CLI to explore a local Git repo: commits, file history, contributors, churn hotspots, changelogs. Read-only, secrets redacted. $15.">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+  main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+  h1{font-size:2.2rem;line-height:1.15;margin:0 0 12px}
+  .tag{font-size:1.15rem;color:#94a3b8;margin:0 0 28px}
+  .price{font-size:2rem;font-weight:700}
+  .buy{display:inline-block;background:#2563eb;color:#fff;text-decoration:none;
+       padding:14px 28px;border-radius:10px;font-weight:600;font-size:1.05rem;margin:12px 0 8px}
+  .buy:hover{background:#1d4ed8}
+  .note{color:#94a3b8;font-size:.92rem}
+  h2{margin-top:40px}
+  li{margin:8px 0;line-height:1.55}
+  code{background:#1e293b;padding:2px 6px;border-radius:5px;font-size:.92em}
+  pre{background:#1e293b;padding:16px;border-radius:10px;overflow-x:auto;line-height:1.5}
+  a{color:#60a5fa}
+</style>
+</head>
+<body>
+<main>
+  <h1>🕰️ Git History MCP Server</h1>
+  <p class="tag">Let Claude or Cursor answer questions about your repo's history — read-only, without uploading it anywhere.</p>
+
+  <p><span class="price">$15</span> <span class="note">one-time · MIT license · Python 3.8+, zero dependencies</span></p>
+  <a class="buy" href="https://www.paypal.me/FadhlurRahman185/15">Buy with PayPal — $15</a>
+  <p class="note">After paying, download the code from
+     <a href="https://github.com/boyreceipt-beep/git-history-mcp-server">GitHub</a>
+     and follow the 2-minute setup in the README.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Recent commits &amp; search</strong> — by path, author or date; search messages or find the commit that introduced a string (git pickaxe).</li>
+    <li><strong>File history</strong> — every commit that touched a file, following renames.</li>
+    <li><strong>Contributors &amp; hotspots</strong> — who commits most, and which files churn the most.</li>
+    <li><strong>Changelog generator</strong> — Conventional Commits grouped into Markdown, breaking changes flagged.</li>
+    <li><strong>Commit detail</strong> — per-file +/− stats and an optional size-capped patch.</li>
+  </ul>
+
+  <h2>Private &amp; read-only by design</h2>
+  <ul>
+    <li>Only a fixed allowlist of read-only git commands runs — it cannot commit, push or reset your repo.</li>
+    <li>History never leaves your machine — no API keys, no network, no telemetry.</li>
+    <li>Author e-mails are masked and credential-shaped strings in messages/patches are <strong>redacted</strong>.</li>
+  </ul>
+
+  <h2>Setup</h2>
+  <pre>{
+  "mcpServers": {
+    "git-history": {
+      "command": "python3",
+      "args": ["/path/to/git_history_mcp_server.py",
+               "--repo", "/path/to/your/repo"]
+    }
+  }
+}</pre>
+  <p>Then ask: <em>“Which files churn the most, and who knows them best?”</em> Also works as a plain CLI with JSON output.</p>
+
+  <p class="note">Seller: Fadhlur Rahman ·
+     <a href="https://github.com/boyreceipt-beep/git-history-mcp-server">github.com/boyreceipt-beep/git-history-mcp-server</a></p>
+</main>
+</body>
+</html>

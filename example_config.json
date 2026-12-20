@@ -1,0 +1,1 @@
+{"mcpServers":{"git-history":{"args":["/absolute/path/to/git_history_mcp_server.py","--repo","/absolute/path/to/your/repo"],"command":"python3"}}}
